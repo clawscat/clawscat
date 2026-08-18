@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClawsCat - 产品展示官网</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Microsoft Yahei", sans-serif;
+            color: #333;
+            background-color: #f7f8fa;
+        }
+        /* 导航栏 */
+        header {
+            background: #222;
+            color: #fff;
+            padding: 0 40px;
+        }
+        .nav-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 32px;
+            font-size:15px;
+        }
+        nav a:hover {
+            color:#409eff;
+        }
+
+        /* 轮播banner */
+        .banner {
+            height: 420px;
+            background-image: url("./images/.jpg");
+            background-size: contain;       /* 图片保持原始比例，完整放进容器，不放大 */
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: #bf9fc8;        /* 图片两边空余地方用深色底色填充 */
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            color:white;
+        }
+        .banner h1{
+            font-size:42px;
+            margin-bottom:16px;
+        }
+        .banner p{
+            font-size:18px;
+            opacity:0.9;
+        }
+
+        /* 容器 */
+        .container{
+            max-width:1200px;
+            margin:60px auto;
+            padding:0 20px;
+        }
+        .title{
+            text-align:center;
+            font-size:30px;
+            margin-bottom:40px;
+        }
+
+        /* 商品卡片布局：桌面端一排3个 */
+        .product-list{
+            display:grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap:28px;
+        }
+        /* 屏幕小于992px自动变成2列；小于576px变成1列 */
+        @media (max-width:992px){
+            .product-list{
+                grid-template-columns: repeat(2,1fr);
+            }
+        }
+        @media (max-width:576px){
+            .product-list{
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .product-card{
+            background:#fff;
+            border-radius:10px;
+            overflow:hidden;
+            box-shadow:0 2px 12px rgba(0,0,0,0.08);
+            transition:0.3s;
+        }
+        .product-card:hover{
+            transform:translateY(-6px);
+            box-shadow:0 8px 20px rgba(0,0,0,0.12);
+        }
+        /* ========== 竖版 宽3 : 高4 （高4宽3）========== */
+        .product-img{
+            /* 高/宽 =4/3 =133.33% */
+            padding-top:133.33%;
+            position:relative;
+            background:#e5e7eb;
+            overflow:hidden;
+        }
+        .product-img img {
+            position:absolute;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            object-fit:cover;
+        }
+
+        .product-info{
+            padding:20px;
+        }
+        .product-name{
+            font-size:18px;
+            font-weight:bold;
+            margin-bottom:8px;
+        }
+        .product-desc{
+            font-size:14px;
+            color:#666;
+            margin-bottom:12px;
+        }
+        .product-price{
+            font-size:20px;
+            color:#e53e3e;
+            font-weight:bold;
+        }
+
+        /* 关于区域 */
+        .about{
+            background:#fff;
+            padding:60px 20px;
+        }
+        .about-content{
+            max-width:1000px;
+            margin:0 auto;
+            text-align:center;
+            line-height:1.8;
+            color:#555;
+            font-size:16px;
+        }
+
+        /* 页脚 */
+        footer{
+            background:#222;
+            color:#aaa;
+            text-align:center;
+            padding:30px;
+            font-size:14px;
+        }
+    </style>
+</head>
+<body>
+    <!--导航-->
+    <header>
+        <div class="nav-wrap">
+            <div class="logo">ClawsCat</div>
+            <nav>
+                <a href="#home">首页</a>
+                <a href="#product">产品展示</a>
+                <a href="#about">关于我们</a>
+                <a href="#contact">联系我们</a>
+            </nav>
+        </div>
+    </header>
+
+    <!--Banner-->
+    <section class="banner" id="home">
+        <h1>欢迎来到 爪爪喵科创ClawsCat</h1>
+        <p>产品展示官网 | clawscat.com</p>
+    </section>
+
+    <!--商品列表-->
+    <div class="container" id="product">
+        <h2 class="title">商品展示</h2>
+        <div class="product-list">
+            <!--商品1-->
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="./images/1.jpg">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">赛博战士</div>
+                    <div class="product-desc">服装全套+发光头盔APP控制</div>
+                    <div class="product-price">¥ 988.00</div>
+                </div>
+            </div>
+            <!--商品2-->
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="./images/2.jpg">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">战术马甲</div>
+                    <div class="product-desc">68-85cm尺寸</div>
+                    <div class="product-price">¥ 129.00</div>
+                </div>
+            </div>
+            <!--商品3-->
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="./images/4.jpg">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">镂空牛仔裤</div>
+                    <div class="product-desc">68-78cm叔尺码，裤子+皮带</div>
+                    <div class="product-price">¥ 189.00</div>
+                </div>
+            </div>
+            <!--商品4-->
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="./images/5.jpg">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">墨绿西装马甲</div>
+                    <div class="product-desc">68-78cm叔尺寸</div>
+                    <div class="product-price">¥69.00</div>
+                </div>
+            </div>
+            <!--商品5-->
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="./images/11.jpg">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">黑白小格西装马甲</div>
+                    <div class="product-desc">68-78cm叔尺寸</div>
+                    <div class="product-price">¥69.00</div>
+                </div>
+            </div>
+            <!--商品6-->
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="./images/6.jpg">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">黑色渔网紧身衣</div>
+                    <div class="product-desc">68-78cm叔尺寸</div>
+                    <div class="product-price">¥49.00</div>
+                </div>
+            </div>
+            <!--商品7-->
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="./images/8.jpg">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">星星兔西装</div>
+                    <div class="product-desc">5色可选68-78cm叔尺寸</div>
+                    <div class="product-price">¥288.00</div>
+                </div>
+            </div>
+            <!--商品8-->
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="./images/9.jpg">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">战斗女仆套装</div>
+                    <div class="product-desc">2款可选68-78cm叔尺寸</div>
+                    <div class="product-price">¥288.00</div>
+                </div>
+			</div>	
+			<!--商品9-->
+			<div class="product-card">
+			    <div class="product-img">
+			        <img src="./images/3.jpg">
+			    </div>
+			    <div class="product-info">
+			        <div class="product-name">半身渔网内搭</div>
+			        <div class="product-desc">可选68-78cm叔尺寸</div>
+			        <div class="product-price">¥49.00</div>
+			    </div>	
+            </div>
+        </div>
+    </div>
+
+    <!--关于我们-->
+    <section class="about" id="about">
+        <div class="about-content">
+            <h2 class="title">关于我们</h2>
+            <p>ClawsCat专注产品设计与开发，坚持品质优先。<br>
+            欢迎访问官网 clawscat.com，欢迎咨询合作QQ1799498339。
+			淘宝：爪爪喵科创。</p>
+        </div>
+    </section>
+
+    <!--页脚-->
+    <footer id="contact">
+        <p>© 2026 clawscat.com 版权所有</p>
+    </footer>
+
+<script>
+//简单平滑滚动
+document.querySelectorAll('nav a').forEach(item=>{
+    item.onclick=function(e){
+        e.preventDefault();
+        const targetId=this.getAttribute('href');
+        document.querySelector(targetId).scrollIntoView({behavior:'smooth'})
+    }
+})
+</script>
+</body>
+</html>
